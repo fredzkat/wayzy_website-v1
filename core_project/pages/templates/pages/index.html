@@ -1,0 +1,77 @@
+{% extends 'pages/base.html' %}
+{% load static %}
+
+{% block title %}Wayzy - Главная{% endblock %}
+
+{% block content %}
+<div class="col-12 mb-5">
+    <div class="d-flex justify-content-center">
+        <div class="col-9 border border-2 border-dark">
+            <div id="carouselExample" class="carousel slide" data-bs-ride="carousel">
+                <div class="carousel-inner">
+                    <div class="carousel-item active position-relative">
+                        <img src="https://i.pinimg.com/1200x/33/8a/d1/338ad19c833780bc18ff152cc8f268e8.jpg"
+                             class="d-block w-100 object-fit-cover" style="min-height: 400px; max-height: 600px;"
+                             alt="Море и пляж">
+                        <div class="carousel-caption d-none d-md-block bg-dark bg-opacity-50 rounded p-3">
+                            <h5>Путешествуй с Wayzy</h5>
+                            <p>Лучшие туры по доступным ценам</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="col-12 my-5">
+    <div class="container my-5">
+        <div class="bg-white shadow-sm rounded p-4 border border-1 border-dark">
+            <h2 class="text-danger fw-bold mb-4 text-center">🔥 Горячие туры</h2>
+            <div class="row row-cols-1 row-cols-sm-2 row-cols-md-4 g-4">
+                {% for tour in tours %}
+                <div class="col">
+                    <div class="card h-100 border border-dark shadow-sm rounded">
+                        <img src="{{ tour.get_image_url }}"
+                             class="card-img-top object-fit-cover border-bottom border-dark" alt="{{ tour.title }}"
+                             style="height: 180px;">
+                        <div class="card-body">
+                            <h5 class="card-title fw-bold">{{ tour.title }}</h5>
+                            <p class="card-text small text-muted">{{ tour.description|truncatewords:15 }}</p>
+                            <p class="mb-1"><i class="bi bi-geo-alt-fill text-danger"></i> <strong>Страна:</strong> {{ tour.country }}</p>
+                            <p class="mb-1"><i class="bi bi-people-fill text-warning"></i> <strong>Мест:</strong> {{ tour.places_available }}</p>
+                            <p class="mb-0"><i class="bi bi-currency-dollar text-success"></i> <strong>Цена:</strong> {{ tour.price }}$</p>
+                        </div>
+                        <div class="card-footer bg-white border-top border-dark">
+                            <div class="d-flex justify-content-between">
+                                {% if tour.id %}
+                                <form action="{% url 'pages:toggle_favorite' tour.id %}" method="post" style="display: inline;">
+                                    {% csrf_token %}
+                                    <button type="submit" class="btn btn-outline-danger btn-sm rounded-circle" title="В избранное">
+                                        <i class="bi bi-heart-fill"></i>
+                                    </button>
+                                </form>
+                                {% endif %}
+                                <a href="{{ tour.get_absolute_url }}" class="btn btn-outline-warning btn-sm" title="Подробнее">
+                                    Смотреть <i class="bi bi-eye-fill"></i>
+                                </a>
+                                <form action="{% url 'pages:add_to_cart' tour.id %}" method="post" style="display: inline;">
+                                    {% csrf_token %}
+                                    <button type="submit" class="btn btn-outline-success btn-sm rounded-circle" title="В корзину">
+                                        <i class="bi bi-cart-check"></i>
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% empty %}
+                <div class="col-12">
+                    <p class="text-center">Туры скоро появятся!</p>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

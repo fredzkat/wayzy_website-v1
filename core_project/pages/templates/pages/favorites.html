@@ -1,0 +1,43 @@
+{% extends 'pages/base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container py-5 min-vh-100">
+    <h2 class="fw-bold mb-4 text-center">Мои избранные туры</h2>
+    
+    {% if user.favorites.all %}
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+        {% for favorite in user.favorites.all %}
+        <div class="col">
+            <div class="card h-100 border border-dark shadow-sm rounded">
+                <img src="{{ favorite.tour.get_image_url }}" class="card-img-top object-fit-cover border-bottom border-dark" alt="{{ favorite.tour.title }}" style="height: 180px;">
+                <div class="card-body">
+                    <h5 class="card-title fw-bold">{{ favorite.tour.title }}</h5>
+                    <p class="card-text small text-muted">{{ favorite.tour.description|truncatewords:15 }}</p>
+                    <p class="mb-0"><i class="bi bi-currency-dollar text-success"></i> <strong>Цена:</strong> {{ favorite.tour.price }}$</p>
+                </div>
+                <div class="card-footer bg-white border-top border-dark">
+                    <div class="d-flex justify-content-between">
+                        <form action="{% url 'pages:toggle_favorite' favorite.tour.id %}" method="post">
+                            {% csrf_token %}
+                            <button type="submit" class="btn btn-outline-danger btn-sm rounded-circle" title="Удалить из избранного">
+                                <i class="bi bi-trash-fill"></i>
+                            </button>
+                        </form>
+                        <a href="{{ favorite.tour.get_absolute_url }}" class="btn btn-outline-warning btn-sm">
+                            Смотреть <i class="bi bi-eye-fill"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="text-center">
+        <p class="fs-5">У вас пока нет избранных туров</p>
+        <a href="{% url 'pages:catalog' %}" class="btn btn-primary">Перейти в каталог</a>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

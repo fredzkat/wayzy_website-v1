@@ -1,0 +1,100 @@
+{% extends 'pages/base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow-lg border-0">
+                <div class="card-body text-center p-5">
+                    <!-- Иконка успеха -->
+                    <div class="mb-4">
+                        <svg width="80" height="80" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="12" cy="12" r="10" fill="#28a745" fill-opacity="0.2"/>
+                            <path d="M16 9L10.5 14.5L8 12" stroke="#28a745" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    
+                    <!-- Заголовок -->
+                    <h2 class="card-title text-success mb-3">Заказ успешно оформлен!
+                        (uraa, skoro ya spishu vse tvoi denujki💕) 🎉</h2>
+                    
+                    <!-- Сообщение -->
+                    <p class="text-muted mb-4">
+                        Спасибо за ваш заказ! Мы уже начали его обработку. 
+                        В ближайшее время с вами свяжется наш менеджер для подтверждения деталей.
+                    </p>
+                    
+                    <!-- Дополнительная информация -->
+                    <div class="alert alert-info mb-4">
+                        <h6 class="alert-heading">Что дальше?</h6>
+                        <ul class="list-unstyled mb-0">
+                            <li>✓ Проверьте вашу почту - мы отправили подтверждение заказа</li>
+                            <li>✓ Ожидайте звонка нашего менеджера</li>
+                            <li>✓ Подготовьте документы для оформления тура</li>
+                        </ul>
+                    </div>
+                    
+                    <!-- Кнопки действий -->
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-center">
+                        <a href="{% url 'pages:catalog' %}" class="btn btn-primary me-md-2">
+                            <i class="fas fa-arrow-left me-2"></i>Вернуться к турам
+                        </a>
+                        <a href="{% url 'pages:index' %}" class="btn btn-outline-secondary">
+                            <i class="fas fa-home me-2"></i>На главную
+                        </a>
+                    </div>
+                    
+                    <!-- Контактная информация -->
+                    <div class="mt-5 pt-4 border-top">
+                        <h6 class="text-muted">Нужна помощь?</h6>
+                        <p class="small text-muted mb-0">
+                            Звоните: +7 (999) 123-45-67<br>
+                            Email: support@wayzy-tours.com
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.card {
+    border-radius: 15px;
+    margin-top: 2rem;
+    margin-bottom: 2rem;
+}
+
+.card-title {
+    font-size: 2rem;
+    font-weight: 700;
+}
+
+.alert-info {
+    background-color: #e8f4fd;
+    border-color: #b8daff;
+    border-radius: 10px;
+}
+
+.btn {
+    border-radius: 8px;
+    padding: 12px 24px;
+    font-weight: 600;
+}
+
+.list-unstyled li {
+    padding: 3px 0;
+    position: relative;
+}
+
+.list-unstyled li:before {
+    content: "•";
+    color: #17a2b8;
+    font-weight: bold;
+    display: inline-block; 
+    width: 1em;
+    margin-left: -1em;
+}
+</style>
+{% endblock %}

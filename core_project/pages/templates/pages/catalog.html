@@ -1,0 +1,117 @@
+{% extends 'pages/base.html' %}
+{% load static %}
+
+{% block title %}Wayzy - Каталог{% endblock %}
+
+{% block content %}
+<div class="container min-vh-100 my-5">
+    <div class="row justify-content-center bg-body-tertiary p-4 rounded-3 border border-dark shadow">
+        <div class="col-12 col-lg-10">
+
+            <!-- Поиск и фильтр -->
+            <div class="d-flex flex-column flex-md-row justify-content-between align-items-center gap-3 mb-4">
+                <form action="" method="get" class="d-flex w-100 w-md-75 gap-2">
+                    <input type="text" class="form-control" placeholder="🔍 Поиск туров..." name="search">
+                    <button type="submit" class="btn btn-success px-4">Поиск</button>
+                </form>
+                <button class="btn btn-outline-secondary" type="button" data-bs-toggle="offcanvas"
+                    data-bs-target="#offcanvasExample" aria-controls="offcanvasExample">
+                    <i class="bi bi-funnel-fill me-1"></i> Фильтрация
+                </button>
+            </div>
+
+            <!-- Карточки туров -->
+            <div class="row row-cols-1 g-4">
+                {% for tour in tours %}
+                <!-- Карточка -->
+                <div class="col">
+                    <div class="card border-dark shadow-sm overflow-hidden">
+                        <div class="row g-0">
+                            <div class="col-md-5">
+                                <img src="{{ tour.get_image_url }}" class="img-fluid h-100 object-fit-cover" alt="{{ tour.title }}">
+                            </div>
+                            <div class="col-md-7">
+                                <div class="card-body">
+                                    <h5 class="card-title text-primary">{{ tour.title }}</h5>
+                                    <p class="card-text small">{{ tour.description|truncatewords:20 }}</p>
+                                    <ul class="list-unstyled small">
+                                        <li><i class="bi bi-geo-alt-fill text-danger"></i> <strong>Страна:</strong> {{ tour.country }}</li>
+                                        <li><i class="bi bi-airplane-fill text-primary"></i> <strong>Отправление:</strong> {{ tour.departure_city }}</li>
+                                        <li><i class="bi bi-calendar-check text-success"></i> <strong>Дата:</strong> {% if tour.departure_date %}{{ tour.departure_date|date:"d.m.Y" }}{% else %}Дата уточняется{% endif %}</li>
+                                        <li><i class="bi bi-clock-history"></i> <strong>Длительность:</strong> {{ tour.duration_days }} дней</li>
+                                        <li><i class="bi bi-people-fill text-warning"></i> <strong>Мест:</strong> {{ tour.places_available }}</li>
+                                        <li><i class="bi bi-graph-up-arrow text-info"></i> <strong>Сложность:</strong> <span class="badge text-bg-light">{{ tour.get_difficulty_display }}</span></li>
+                                    </ul>
+                                </div>
+                                <div class="card-footer bg-white border-0 d-flex justify-content-between px-3 pb-3">
+                                    {% if tour.id %}
+                                    <form action="{% url 'pages:toggle_favorite' tour.id %}" method="post" style="display: inline;">
+                                        {% csrf_token %}
+                                        <button type="submit" class="btn btn-outline-danger btn-sm rounded-circle" title="В избранное">
+                                            <i class="bi bi-heart-fill"></i>
+                                        </button>
+                                    </form>
+                                    {% endif %}
+                                    <a href="{{ tour.get_absolute_url }}" class="btn btn-outline-warning btn-sm" title="Подробнее">
+                                        Смотреть <i class="bi bi-eye-fill"></i>
+                                    </a>
+                                    <form action="{% url 'pages:add_to_cart' tour.id %}" method="post" style="display: inline;">
+                                        {% csrf_token %}
+                                        <button type="submit" class="btn btn-outline-success btn-sm rounded-circle" title="В корзину">
+                                            <i class="bi bi-cart-check"></i>
+                                        </button>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% empty %}
+                <div class="col-12">
+                    <p class="text-center">Туры не найдены</p>
+                </div>
+                {% endfor %}
+            </div>
+
+            <!-- Пагинация -->
+            <div class="d-flex justify-content-center mt-4">
+                <nav>
+                    <ul class="pagination mb-0">
+                        <li class="page-item disabled">
+                            <a class="page-link" href="#" aria-label="Previous">
+                                <span aria-hidden="true">&laquo;</span>
+                            </a>
+                        </li>
+                        <li class="page-item"><a class="page-link" href="#">1</a></li>
+                        <li class="page-item active"><a class="page-link" href="#">2</a></li>
+                        <li class="page-item"><a class="page-link" href="#">3</a></li>
+                        <li class="page-item">
+                            <a class="page-link" href="#" aria-label="Next">
+                                <span aria-hidden="true">&raquo;</span>
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Offcanvas фильтрация -->
+<div class="offcanvas offcanvas-start" tabindex="-1" id="offcanvasExample" aria-labelledby="offcanvasExampleLabel">
+    <div class="offcanvas-header">
+        <h5 class="offcanvas-title fw-bold text-primary" id="offcanvasExampleLabel">🔎 Фильтрация</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+    <div class="offcanvas-body">
+        <h6 class="text-warning fw-bold">По категориям</h6>
+        <ul class="list-group mb-4">
+            {% for category in categories %}
+            <a href="{% url 'pages:category_detail' category.slug %}" class="list-group-item list-group-item-action {% if current_category == category %}active{% endif %}">
+                {{ category.name }}
+            </a>
+            {% endfor %}
+        </ul>
+    </div>
+</div>
+{% endblock %}
